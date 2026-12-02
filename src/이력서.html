@@ -288,7 +288,7 @@
 
   <section>
     <h2>자기소개</h2>
-    <p class="intro-p">React·TypeScript 주력 프론트엔드 개발자입니다. 아파트·오피스텔 커뮤니티 플랫폼에서 입주민 앱 바이비·운영 콘솔·매장 POS·BYB-CMS 등 <b>8개 제품</b>을 담당하며, 건설사 브랜드마다 다른 단지 웹뷰(<b>DAU 약 5만</b>)를 <b>코드베이스 1개로 서비스하는 구조</b>를 설계했습니다. 주문·주차·기기 제어처럼 앱·웹뷰·POS·네이티브에 동시에 걸친 도메인의 <b>상태 전이 규칙과 연동 규격</b>을 통일했고, 제품 개발과 별개로 OpenAPI 스펙 기반 <b>타입 자동 생성</b>, <b>CI 정적 분석 게이트</b>, ADR·위키 기반 <b>결정 기록 규격</b>을 도입했습니다. 클레온에서는 <b>웹팀 리드로 영상 생성 플랫폼 3개 제품을 런칭</b>했습니다.</p>
+    <p class="intro-p">React·TypeScript 주력 프론트엔드 개발자입니다. 아파트·오피스텔 커뮤니티 플랫폼에서 입주민 앱 바이비·운영 콘솔·매장 POS·BYB-CMS 등 <b>8개 제품</b>을 담당하며, 건설사 브랜드마다 다른 단지 웹뷰(<b>DAU 약 5만</b>)를 <b>코드베이스 1개로 서비스하는 구조</b>를 설계했습니다. 주문·주차·기기 제어처럼 앱·웹뷰·POS·네이티브에 동시에 걸친 도메인의 <b>상태 전이 규칙과 연동 규격</b>을 하나로 맞췄고, OpenAPI 스펙 기반 <b>타입 자동 생성</b>, <b>CI 정적 분석 게이트</b>, 라우팅 가이드라인과 ADR <b>결정 기록</b>을 만들어 팀원들이 같은 방식으로 쓰는 <b>팀 규격</b>으로 자리 잡게 했습니다. 클레온에서는 웹팀 리드로 <b>채용·온보딩</b>을 맡으며 <b>영상 생성 플랫폼 3개 제품을 런칭</b>했습니다.</p>
   </section>
 
   <section>
@@ -308,11 +308,11 @@
         <p class="proj-links"><a href="https://apps.apple.com/kr/app/id1531294084">App Store ↗</a> · <a href="https://play.google.com/store/apps/details?id=com.htbeyond.bybeyond">Google Play ↗</a></p>
         <p class="proj-role">담당: 멀티 브랜드 레이아웃 구조·권한 체계·네이티브 웹뷰 호환성·인증 세션</p>
         <ul class="lines">
-          <li>레이아웃 한 층 분기 구조로 <b>건설사 브랜드 7종 서비스</b>, 신규 브랜드는 <b>레이아웃·브랜드 설정만 추가</b></li>
-          <li><b>권한 기반 ON/OFF 메뉴구성</b>으로 전환, <b>권한 가드 라우트 일괄 적용</b> (495/564)</li>
-          <li><b>iOS 스와이프 백 stack History 정합성</b> 개선</li>
-          <li>재시도·조건부 새로고침으로 <b>동적 import 실패 자동 복구</b></li>
-          <li>토큰 갱신 <b>시간 제한·일시 오류 재시도</b> 적용, 화면 로드 1,000건당 <b>갱신 응답 없음 오류 0.88건 → 0.02건</b></li>
+          <li>레이아웃 한 층 분기 구조로 <b>건설사 브랜드 7종 서비스</b>, 신규 브랜드는 <b>레이아웃과 브랜드 설정만 추가</b></li>
+          <li>메뉴를 <b>권한 기반 ON/OFF 구성</b>으로 변경, 전체 라우트 564개 중 <b>495개에 권한 가드 일괄 적용</b></li>
+          <li><b>iOS 웹뷰에서만 틀어지던 뒤로가기 스택</b> 수정</li>
+          <li>재시도와 조건부 새로고침으로 <b>동적 import 실패 자동 복구</b></li>
+          <li>토큰 갱신에 <b>시간 제한과 일시 오류 재시도</b>를 넣어, 화면 로드 1,000건당 <b>갱신 응답 없음 오류 0.88건 → 0.02건</b></li>
           <li>react-router → generouted → <b>TanStack Router 순차 마이그레이션</b> 주도, <b>팀 라우팅 가이드라인</b> 작성</li>
         </ul>
       </div>
@@ -322,12 +322,11 @@
         <p class="proj-links">비공개 · 사내 관리자 웹 (공개 주소 없음)</p>
         <p class="proj-role">담당: 현장 관리(시설·기기·현장 서버 동기화) 프론트엔드</p>
         <ul class="lines">
-          <li>단지 개설 초기 설정을 <b>한 화면 일괄 설정으로 통합</b>, 설정 주체를 <b>개발자 → 기술영업팀으로 이전</b></li>
-          <li><b>시설–기기 연결(매핑)</b>·연쇄 해제 확인 구현</li>
+          <li>기술영업팀이 개발자 없이 단지를 개설하도록 초기 설정을 <b>한 화면 일괄 설정으로 통합</b></li>
+          <li><b>시설–기기 연결(매핑)</b>과 연쇄 해제 확인 구현</li>
           <li>단지 → 시설 → 기기를 한 화면에서 보는 <b>시설 관계도</b> 구현</li>
-          <li>기기 에러가 많은 목록에 <b>가상 스크롤</b> 적용</li>
-          <li>엑셀과 복사·붙여넣기가 오가는 <b>자체 데이터 그리드 엔진</b>으로 일괄 등록 표 교체</li>
-          <li>엘리베이터 매핑·호출 모니터링, 골프타석 요금 정책, 권한 매트릭스, 연동 탭(주차 관제·홈넷) 개발</li>
+          <li>기기 에러가 많은 목록의 스크롤을 <b>가상 스크롤</b>로 개선</li>
+          <li>엑셀과 복사 붙여넣기로 데이터가 오가는 <b>자체 데이터 그리드 엔진</b>으로 일괄 등록 표 교체</li>
         </ul>
       </div>
 
@@ -336,10 +335,10 @@
         <p class="proj-links">비공개 · 사내 관리자 웹 (공개 주소 없음)</p>
         <p class="proj-role">담당: 식당 예약 상품 · 입주민 관리 · 주차 · 다국어 프론트엔드</p>
         <ul class="lines">
-          <li>식당 예약 상품 관리(기본 정책 · 월 캘린더 · 일괄 등록 · 개별 수정) 구현, 전체 덮어쓰기 방식 저장 API에서 <b>메뉴별 부분 수정</b> 지원</li>
-          <li>입주민 정보 <b>기본 마스킹·필요 시 열람</b> 적용</li>
-          <li>단지 주차 관리 페이지 <b>PC·관리자 앱 웹뷰 반응형</b> 전환</li>
-          <li>네이티브 차량번호 인식(ANPR) 결과 연동으로 <b>정기·방문·미등록 차량 즉시 판별</b></li>
+          <li>식당 예약 상품 관리(기본 정책, 월 캘린더, 일괄 등록, 개별 수정) 구현, 전체 덮어쓰기 방식 저장 API에서 <b>메뉴별 부분 수정</b> 지원</li>
+          <li>입주민 개인정보를 <b>기본으로 가리고 필요할 때만 열람</b>하도록 변경</li>
+          <li>단지 주차 관리 페이지를 <b>PC와 관리자 앱 웹뷰 겸용 반응형</b>으로 개편</li>
+          <li>네이티브 차량번호 인식(ANPR) 결과 연동으로 <b>정기, 방문, 미등록 차량 즉시 판별</b></li>
         </ul>
       </div>
 
@@ -347,8 +346,8 @@
         <div class="proj-head"><h4>매장 POS·주문 키오스크</h4><span class="note">단지 상가 매장의 결제 단말과 고객용 주문 화면</span><span class="term">2024.05 ~</span></div>
         <p class="proj-role">담당: 주문 연동·매장 주변기기 연동</p>
         <ul class="lines">
-          <li>서버 주문 응답 통합에 맞춰 입주민 앱·POS·관리사무소 운영툴이 <b>같은 생성 타입만 참조하도록 통일</b>, 상태 불일치·영수증 출력 누락 해소</li>
-          <li>매장 단말 팀과의 카드리더·안면인식기 연동 규격을 수기 문서 → OpenAPI 스펙으로 통합, <b>규격 불일치를 매장 방문 없이 로컬 컴파일 에러로 확인</b></li>
+          <li>서버 주문 응답 통합에 맞춰 입주민 앱, POS, 관리사무소 운영툴이 <b>같은 생성 타입만 참조하도록 정리</b>, 상태 불일치와 영수증 출력 누락 해소</li>
+          <li>매장 단말 팀과의 카드리더와 안면인식기 연동 규격을 수기 문서에서 OpenAPI 스펙으로 옮겨, <b>규격 불일치를 매장 방문 없이 로컬 컴파일 에러로 확인</b></li>
           <li>React Profiler로 원인 특정 후 <b>카트 상태 Context 분리</b>, 카트 탭 1회당 리렌더 컴포넌트 <b>96 → 43개</b></li>
         </ul>
       </div>
@@ -357,23 +356,32 @@
         <div class="proj-head"><h4>BYB-CMS</h4><span class="note">단지 광고 운영·기기 원격 관리</span><span class="term">2025.01 ~ 11</span></div>
         <p class="proj-role">담당: 프론트엔드 개발 (프론트엔드 1명, 착수~런칭)</p>
         <ul class="lines">
-          <li>광고 운영 전 화면·매출·통계 대시보드 구축</li>
-          <li><b>설치 기기 일괄 제어·재시작·APK 배포</b>를 현장 방문 없이 원격 처리</li>
+          <li>광고 운영 전 화면과 매출 통계 대시보드 구축</li>
+          <li><b>설치 기기 일괄 제어, 재시작, APK 배포</b>를 현장 방문 없이 원격 처리</li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h4>현장 지원 데스크톱 앱</h4><span class="note">현장 모니터링·배포·원격 접속 사내 Electron 앱</span><span class="term">2026.07 ~</span></div>
+        <p class="proj-role">담당: 1인 기획·개발 (팀 8명 중 3명 사용)</p>
+        <ul class="lines">
+          <li>Jenkins 빌드부터 Semaphore 배포, Kibana 기동 확인까지 <b>한 번 실행으로 연결</b> (2개 제품 주간 정기 배포)</li>
+          <li>배포 시작과 완료를 <b>Teams에 자동 알림</b>, 배포 현황 대시보드 구축</li>
+          <li>접속마다 작성하던 <b>SSH 포트 포워딩 스크립트</b>를 기기 선택 한 번으로 자동화</li>
         </ul>
       </div>
 
       <div class="proj">
         <div class="proj-head"><h4>프론트엔드 플랫폼</h4><span class="note">여러 제품이 함께 쓰는 타입·빌드·CI 기반</span></div>
         <ul class="lines">
-          <li><b>OpenAPI 스펙 기반 타입·클라이언트·쿼리 훅 자동 생성</b> 도입 (4개 제품), 서버 스펙 변경을 배포 전 컴파일 에러로 감지</li>
+          <li><b>OpenAPI 스펙으로 타입과 클라이언트, 쿼리 훅까지 자동 생성</b> (4개 제품), 서버 스펙 변경을 배포 전 컴파일 에러로 감지</li>
           <li>생성 클라이언트로 API 1건 연동 코드 <b>평균 35줄 → 4줄</b></li>
-          <li>webpack(CRA) → Vite, npm → pnpm 3개 제품 전환, 입주민 앱 빌드 <b>약 262초 → 약 13초 (95% 단축)</b></li>
-          <li>PR마다 순서대로 돌던 코드 검사·테스트·빌드를 병렬로 재구성, 입주민 앱 PR 검사 보통 <b>8.1분 → 2.8분 (66% 단축)</b></li>
-          <li>CI <b>타입 검사 비차단 분리·타입 오류 PR 인라인 리포트</b> 도입, 빌드 캐시 재사용은 팀원과 함께 적용</li>
-          <li>PR이 새로 만든 Dead Code는 Knip 리포트로, 관리사무소 운영툴 커밋 전 검사는 husky·lint-staged·Knip으로 자동화</li>
-          <li>사내 운영 콘솔 모노레포(Turborepo · pnpm workspace)의 <b>공용 설정 패키지(Vite·TypeScript·ESLint·Tailwind·Prettier) 정의</b>, 디자인 시스템 패키지는 팀원과 함께 분리</li>
-          <li>Vite 전환 때 Vitest 도입, 키오스크 결제 단계·세션, 단지·시설·기기 매핑 등 <b>장애 영향이 큰 영역 위주로</b> 4개 저장소 단위·통합 테스트 작성</li>
-          <li>배포 자격증명을 개인 토큰(PAT) → <b>조직 GitHub App 설치 토큰</b>으로 전환 (10개 저장소), 퇴사·권한 변경에도 CI 유지</li>
+          <li>webpack(CRA) → Vite, npm → pnpm 3개 제품 전환, 입주민 앱 빌드 <b>약 262초 → 약 13초</b></li>
+          <li>PR마다 순서대로 돌던 코드 검사, 테스트, 빌드를 병렬로 재구성, 입주민 앱 PR 검사 보통 <b>8.1분 → 2.8분</b></li>
+          <li>타입 오류를 <b>PR 코드 줄에 바로 표시하는 CI 리포트</b> 도입, 빌드 캐시 재사용은 팀원과 함께</li>
+          <li>사내 운영 콘솔 모노레포(Turborepo)의 <b>공용 설정 패키지 정의</b>, 디자인 시스템 패키지는 팀원과 함께 분리</li>
+          <li>Vite 전환 때 Vitest 도입, 키오스크 결제와 시설–기기 매핑처럼 <b>장애 영향이 큰 영역 위주로</b> 4개 저장소에 단위와 통합 테스트 작성</li>
+          <li>퇴사나 권한 변경에도 CI가 멈추지 않도록 배포 자격증명을 <b>조직 GitHub App 설치 토큰</b>으로 교체 (10개 저장소)</li>
           <li>Sentry 오류 등급화, <b>화면에서 사유를 안내하는 업무 거절은 수집 제외</b>, 월 쿼터 사용률 <b>298% → 78%</b></li>
         </ul>
       </div>
@@ -381,8 +389,8 @@
       <div class="proj">
         <div class="proj-head"><h4>AI 개발 환경·문서 자동화</h4></div>
         <ul class="lines">
-          <li>Claude Code가 작업 전 읽는 <b>도메인 문서 5종(설계·결정·기능·화면·버그)·색인</b> 구성</li>
-          <li>버그 원인 분석·ADR 형식 설계, <b>팀원 4명이 같은 형식으로 40건 이어 작성</b></li>
+          <li>Claude Code가 작업 전 읽는 <b>도메인 문서 5종(설계, 결정, 기능, 화면, 버그)과 색인</b> 구성</li>
+          <li>버그 원인 분석과 ADR 문서 형식을 만들어, <b>팀원 4명이 같은 형식으로 40건 이어 작성</b></li>
           <li>정기 배포 후 Claude가 변경 코드를 읽어 <b>위키 문서 수정 PR을 여는 GitHub Actions</b> 구현</li>
         </ul>
       </div>
@@ -418,7 +426,7 @@
         <div class="proj-head"><h4>웹팀 운영</h4><span class="note">채용·온보딩</span></div>
         <ul class="lines">
           <li>웹팀 채용으로 <b>2명 → 5명 확장</b></li>
-          <li>신규 입사자가 3주 차에 실배포까지 가는 <b>4주 온보딩 프로세스·가이드 문서</b> 작성</li>
+          <li>신규 입사자가 3주 차에 실배포까지 가는 <b>4주 온보딩 프로세스와 가이드 문서</b> 작성</li>
         </ul>
       </div>
       <div class="proj">
@@ -426,20 +434,20 @@
         <p class="proj-links"><a href="https://klone.chat">klone.chat ↗</a></p>
         <ul class="lines">
           <li><b>PR 미리보기 배포</b> 연결, 배포 자동화</li>
-          <li>Konva 에디터에 <b>이미지 공통 기반 클래스를 두고 이미지·스티커로 확장</b>, PPT와 같은 편집 단축키 적용</li>
+          <li>Konva 에디터에 <b>이미지 공통 기반 클래스를 두고 이미지와 스티커로 확장</b>, PPT와 같은 편집 단축키 적용</li>
         </ul>
       </div>
       <div class="proj">
         <div class="proj-head"><h4>KLling</h4><span class="note">음성 학습 기반 영상 번역 플랫폼</span><span class="term">2022.05 ~ 2022.10</span></div>
         <p class="proj-links"><a href="https://klling.io">klling.io ↗</a></p>
         <ul class="lines">
-          <li>투자 유치·CES 전시 일정에 맞춰 경량 구성으로 런칭, 배포 자동화</li>
+          <li>투자 유치와 CES 전시 일정에 맞춰 경량 구성으로 런칭, 배포 자동화</li>
         </ul>
       </div>
       <div class="proj">
         <div class="proj-head"><h4>Klone V1</h4><span class="note">챗봇 연동 영상 챗봇 플랫폼</span><span class="term">2021.06 ~ 2022.10</span></div>
         <ul class="lines">
-          <li>챗봇 응답에 따른 캐시 영상 재생·영상 생성 요청을 <b>프론트엔드에서 처리</b>, HLS 스트리밍 재생</li>
+          <li>챗봇 응답에 따른 캐시 영상 재생과 영상 생성 요청을 <b>프론트엔드에서 처리</b>, HLS 스트리밍 재생</li>
         </ul>
       </div>
     </div>
@@ -471,7 +479,7 @@
         <div class="label">주요 업무</div>
         <ul class="lines">
           <li>플랫폼 초기 구축 및 어드민 개발</li>
-          <li>제조 공정을 <b>단계별 테이블로 추적하는 화면</b> 설계</li>
+          <li>제조 공정을 <b>단계별 테이블로 추적하는 화면</b> 개발</li>
         </ul>
       </div>
     </div>
@@ -502,7 +510,7 @@
       <div class="block">
         <div class="label">주요 업무</div>
         <ul class="lines">
-          <li>플랫폼 기획·디자인·개발</li>
+          <li>플랫폼 기획, 디자인, 개발</li>
         </ul>
       </div>
     </div>
@@ -524,9 +532,9 @@
       <div class="block">
         <div class="label">내용</div>
         <ul class="lines">
-          <li>블로그 수집·AI 구조화·블로그 원문 대조·운영자 승인 순으로 거르는 파이프라인 설계</li>
-          <li>기획·설계 결정·<b>AI 에이전트로 구현</b>·검수·배포·운영 담당</li>
-          <li>Next.js 정적 내보내기 · Supabase · Vercel Functions · 네이버 지도</li>
+          <li>블로그 수집, AI 구조화, 원문 대조, 운영자 승인 순으로 거르는 파이프라인 설계</li>
+          <li>기획부터 <b>AI 에이전트로 구현</b>, 검수, 배포, 운영까지 혼자 진행</li>
+          <li>Next.js 정적 내보내기, Supabase, Vercel Functions, 네이버 지도</li>
         </ul>
       </div>
     </div>
