@@ -8,7 +8,7 @@
 
 사용: python3 build.py <아티팩트본문_디렉터리>
 """
-import io, re, sys, pathlib
+import io, json, re, sys, pathlib
 
 SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 DST = pathlib.Path(__file__).parent
@@ -180,6 +180,22 @@ PAGES = [  # (원본, 산출 HTML, 설명, 산출 PDF — Makefile 의 PDFS 와 
      "career.pdf", "배우현_경력기술서.pdf"),
 ]
 
+# 휴대폰·주소는 공개 저장소에 두지 않는다 — src 에는 빈 자리 <span data-private="휴대폰"></span> 만 있고,
+# 값은 gitignore 된 private/연락처.json 에 있다. 사이트본은 자리를 지우고, 전체본(첨부 PDF 원본)은 값을 채운다.
+PRIVATE_SPAN = re.compile(r'\n\s*<span data-private="[^"]+"></span>')
+FULL = DST / "private" / "pdf-src" / "full-raw"
+CONTACT_FILE = DST / "private" / "연락처.json"
+CONTACTS = json.loads(CONTACT_FILE.read_text(encoding="utf-8")) if CONTACT_FILE.exists() else {}
+if not CONTACTS:
+    print(f"⚠️  {CONTACT_FILE} 없음 — 첨부 PDF 에 휴대폰·주소가 빠진다")
+
+
+def fill_private(doc):
+    return re.sub(r'<span data-private="([^"]+)"></span>',
+                  lambda m: f"<span><b>{m.group(1)}</b>{CONTACTS[m.group(1)]}</span>" if m.group(1) in CONTACTS else "",
+                  doc)
+
+
 for src, out, desc, pdf, pdf_name in PAGES:
     raw = io.open(SRC / src, encoding="utf-8").read()
     cut = raw.index("</style>") + len("</style>")          # 첫 <style> 블록까지가 head 재료
@@ -201,7 +217,7 @@ for src, out, desc, pdf, pdf_name in PAGES:
     assert body.count(old_nav_end) == 1, "내비 끝을 찾지 못함"
     body = body.replace(old_nav_end, PRINT_BTN.format(pdf=pdf, name=pdf_name) + old_nav_end, 1)
 
-    io.open(DST / out, "w", encoding="utf-8").write(f"""<!doctype html>
+    doc = f"""<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -221,7 +237,12 @@ for src, out, desc, pdf, pdf_name in PAGES:
 {body.strip()}
 </body>
 </html>
-""")
+"""
+    # 휴대폰·주소처럼 data-private 로 표시한 칸은 공개 사이트(GitHub Pages)에 싣지 않는다.
+    # 지원처 첨부 PDF 는 칸을 그대로 둔 전체본(private/, gitignore)에서 따로 굽는다 — Makefile pdf.
+    io.open(DST / out, "w", encoding="utf-8").write(PRIVATE_SPAN.sub("", doc))
+    FULL.mkdir(parents=True, exist_ok=True)
+    io.open(FULL / out, "w", encoding="utf-8").write(fill_private(doc))
     print(f"{out:14} {(DST / out).stat().st_size:>7,} bytes   {title}")
 
 # 옛 주소 — 포트폴리오가 index 로 옮겨가기 전에 공유된 링크가 살아 있도록 리다이렉트만 남긴다

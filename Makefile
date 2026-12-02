@@ -7,6 +7,7 @@
 #                ├─> private/현재본-md/플랫폼-붙여넣기.txt  (자기소개·프로젝트별 설명)
 #                └─> portfolio/resume/career.pdf           (GitHub Pages · 내비 「PDF 저장」 · 지원처 첨부)
 #                    + resume-career.pdf (이력서+경력기술서 통합본)
+#                └─> private/첨부/*.pdf                    (지원처 첨부 — 휴대폰·주소 포함)
 #
 # private/ 는 .gitignore 대상이다 — 사내 지표가 담긴 산출물이라 커밋하지 않는다.
 #
@@ -46,6 +47,9 @@ paste:				## 이력서 + 경력기술서 → 채용 플랫폼용 자기소개·�
 PDFS := index.html:portfolio.pdf resume.html:resume.pdf career.html:career.pdf
 # 통합본 — 이름은 build.py 의 COMBINED_PDF 와 같아야 한다. pdfunite 는 poppler(brew install poppler).
 COMBINED := resume-career.pdf
+# 지원처 첨부용 — src 의 data-private 칸(휴대폰·주소)을 살린 전체본(build.py FULL)에서 굽는다. private/ 라 커밋되지 않는다.
+ATTACH := $(PRIV)/첨부
+ATTACH_PDFS := resume.html:배우현_이력서.pdf career.html:배우현_경력기술서.pdf
 
 pdf: build			## index/resume/career.html → portfolio/resume/career.pdf (머리글·바닥글 없음)
 	@for p in $(PDFS); do h=$${p%%:*}; o=$${p##*:}; \
@@ -55,6 +59,13 @@ pdf: build			## index/resume/career.html → portfolio/resume/career.pdf (머리
 	  echo "pdf     → $$o (원본은 $$h)"; done
 	@pdfunite "$(SITE)/resume.pdf" "$(SITE)/career.pdf" "$(SITE)/$(COMBINED)" || exit 1
 	@echo "pdf     → $(COMBINED) (resume.pdf + career.pdf, 내비 「이력서 + 경력기술서 PDF」)"
+	@mkdir -p "$(ATTACH)"
+	@for p in $(ATTACH_PDFS); do h=$${p%%:*}; o=$${p##*:}; \
+	  python3 "$(TOOL)/pdf_src.py" "$(PRIV)/pdf-src/full-raw/$$h" "$(PRIV)/pdf-src/full/$$h" || exit 1; \
+	  "$(CHROME)" --headless --disable-gpu --no-pdf-header-footer --virtual-time-budget=10000 \
+	    --print-to-pdf="$(ATTACH)/$$o" "file://$(PRIV)/pdf-src/full/$$h" 2>/dev/null || exit 1; done
+	@pdfunite "$(ATTACH)/배우현_이력서.pdf" "$(ATTACH)/배우현_경력기술서.pdf" "$(ATTACH)/배우현_이력서+경력기술서.pdf" || exit 1
+	@echo "pdf     → private/첨부/ (휴대폰·주소 포함 첨부용 — 사이트본에는 없음)"
 
 check:				## 수치 중복·정직성 표지 검사
 	@python3 "$(TOOL)/check.py" "$(SITE)"

@@ -16,8 +16,10 @@ src, dst = map(pathlib.Path, sys.argv[1:3])
 s = src.read_text(encoding="utf-8")
 s = re.sub(r'href="\./index\.html', f'href="{SITE}', s)
 s = re.sub(r'href="\./(?=[\w-]+\.(?:html|pdf))', f'href="{SITE}', s)
-# 사본은 private/pdf-src/ 에 놓이므로 이미지 같은 사이트 자산의 상대 경로는 원본 위치 기준 file:// 로 고정한다
-s = re.sub(r'src="(?=assets/)', f'src="{src.resolve().parent.as_uri()}/', s)
+# 사본은 private/pdf-src/ 에 놓이므로 이미지 같은 사이트 자산의 상대 경로는 사이트 루트 기준 file:// 로 고정한다
+# (입력이 사이트 HTML 이든 private/ 의 전체본이든 assets/ 는 사이트 루트에 있다)
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+s = re.sub(r'src="(?=assets/)', f'src="{ROOT.as_uri()}/', s)
 assert 'href="./' not in s, "절대 URL 로 바꾸지 못한 상대 링크가 남았다"
 
 dst.parent.mkdir(parents=True, exist_ok=True)
