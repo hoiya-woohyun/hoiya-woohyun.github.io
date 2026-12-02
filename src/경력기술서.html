@@ -795,33 +795,48 @@
 
     <div class="proj">
       <div class="proj-head">
-        <h4>현장 지원 데스크톱 앱 (Electron)</h4>
-        <span class="term">2026.07 ~ 2026.11</span>
+        <h4>현장 지원 데스크톱 앱 (Electron) — 배포 절차 자동화 · 원격 접속</h4>
+        <span class="term">2026.07 ~</span>
       </div>
       <div class="block">
         <div class="label">제품</div>
-        <p>현장 단지 서버 접속과 로그 조회를 지원하는 사내 데스크톱 앱. 중계 서버를 거치는 다중 원격 접속 관리, 원격 데스크톱 자동 실행, 원격 로그 조회</p>
+        <p>현장 모니터링·배포·원격 접속을 한 곳에서 하는 사내 데스크톱 앱. 1인 기획·개발, 팀 8명 중 3명 사용</p>
       </div>
       <div class="block">
         <div class="label">문제</div>
-        <p>현장을 열면 접속 세션이 함께 잡히는 구조라, <b>로그만 보려는 작업이 동시 접속 상한을 소모</b>했습니다. 다른 사람이 실제로 접속해야 할 때 자리가 없었습니다.</p>
+        <p>정기 배포 한 번에 Jenkins 빌드, Semaphore 배포 확인, Kibana 서버 기동 로그 확인, 원격 업데이트 확인을 <b>담당자가 도구를 옮겨 다니며 직접 챙겼습니다</b>. 원격 접속은 SSH 터널로 로컬 10000번 포트를 기기 포트에 잇는 <b>스크립트를 매번 작성</b>해야 했습니다. 또 현장을 열면 접속 세션이 함께 잡혀 <b>로그만 보려는 작업도 동시 접속 상한을 소모</b>했습니다.</p>
       </div>
       <div class="block">
         <div class="label">수행</div>
         <ul class="lines">
-          <li><b>현장 열람과 실제 접속을 분리</b>하는 정보 구조로 재설계</li>
-          <li>중계 서버를 거치는 다중 원격 접속 관리와 원격 데스크톱 자동 실행, 원격 로그 실시간 조회·목록·다운로드·검색과 압축 로그 바로 보기 구현</li>
+          <li>빌드 → Semaphore 배포 → Kibana 기동 확인 → 다음 차수(POS)를 <b>버튼 한 번으로 잇는 배포 흐름</b> 구현
+            <ul class="ev">
+              <li>빌드 실패·기동 미확인 시 다음 단계 자동 중단</li>
+              <li>상용 여러 현장 일괄 배포 (최대 50곳)</li>
+              <li>배포 시작·완료를 Teams 채널에 자동 게시, 현장별 현재 버전·마지막 배포를 한 표로 보는 배포 현황 화면 구축</li>
+            </ul>
+          </li>
+          <li>기기 선택만으로 <b>SSH 터널·포트 포워딩·원격 데스크톱 실행 자동화</b>
+            <ul class="ev">
+              <li>중계 서버 비밀번호 암호화 저장·자동 입력</li>
+              <li>OTP는 저장하지 않고, 입력 대기 시 인증 페이지만 자동으로 열기</li>
+            </ul>
+          </li>
+          <li><b>현장 열람과 실제 접속을 분리</b>하는 정보 구조로 재설계, 원격 로그 실시간 조회·검색·다운로드와 압축 로그 바로 보기 구현</li>
         </ul>
       </div>
       <div class="block">
         <div class="label">성과</div>
         <ul class="lines">
+          <li>현장 서버·주문 키오스크/POS <b>2개 제품 주간 정기 배포</b>에 사용 (팀 8명 중 3명)</li>
+          <li>도구 4곳을 옮겨 다니던 배포 확인을 <b>완료 알림 뒤 원격 확인 1단계</b>로 축소</li>
+          <li>원격 접속마다 하던 <b>포트 포워딩 스크립트 작성 제거</b></li>
           <li>로그 조회가 동시 접속 상한을 쓰지 않게 되어 <b>실제 원격 접속 대기 해소</b></li>
         </ul>
       </div>
       <div class="block">
         <div class="label">스택</div>
-        <p class="stack">Electron · React · TypeScript · TanStack Router · SSH 터널 · RDP · safeStorage</p>
+        <p class="stack">Electron · React · TypeScript · TanStack Router · SSH 터널 · RDP · safeStorage · Jenkins · Semaphore · Kibana · Microsoft Graph</p>
       </div>
     </div>
 
