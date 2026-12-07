@@ -188,6 +188,9 @@ PRIVATE_PAGES = [
     (PRIV_SRC / "이력서-스타트업.html", "resume-startup.html",
      "배우현 · 프론트엔드 개발자 이력서(스타트업) — 처음부터 만들어 출시하고, 팀이 더 빨리 출시하도록 기반까지 까는 프론트엔드 개발자.",
      "resume-startup.pdf", "배우현_이력서.pdf"),
+    (PRIV_SRC / "이력서-프론트엔드.html", "resume-frontend.html",
+     "배우현 · 프론트엔드 개발자 이력서 — 제품과 브랜드가 늘어도 코드베이스는 하나로 유지하고, 타입·빌드·CI로 팀의 개발 속도를 올리는 프론트엔드 개발자.",
+     "resume-frontend.pdf", "배우현_이력서.pdf"),
 ]
 PRIVATE_SITE = DST / "private" / "site"
 
