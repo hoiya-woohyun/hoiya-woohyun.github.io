@@ -181,10 +181,11 @@ PAGES = [  # (원본, 산출 HTML, 설명, 산출 PDF — Makefile 의 PDFS 와 
 ]
 
 # 사이트에 싣지 않는 문서 — 산출 HTML 을 저장소 루트가 아니라 private/ 에만 쓴다(Pages 미게시).
-# 스타트업 지원용 2쪽 이력서는 게시 여부를 정하기 전까지 여기 둔다(편집원칙 §5).
-# 게시하기로 하면 이 줄을 PAGES 로 옮기고 Makefile PDFS 에 더한다.
+# 지원처별 2쪽 이력서는 사이트에 싣지 않는다(편집원칙 §5). 원본도 공개 저장소 밖 private/src/ 에 둔다 —
+# src/ 에 커밋하면 Pages 가 /src/ 주소로 원본을 그대로 연다.
+PRIV_SRC = DST / "private" / "src"
 PRIVATE_PAGES = [
-    ("이력서-스타트업.html", "resume-startup.html",
+    (PRIV_SRC / "이력서-스타트업.html", "resume-startup.html",
      "배우현 · 프론트엔드 개발자 이력서(스타트업) — 처음부터 만들어 출시하고, 팀이 더 빨리 출시하도록 기반까지 까는 프론트엔드 개발자.",
      "resume-startup.pdf", "배우현_이력서.pdf"),
 ]

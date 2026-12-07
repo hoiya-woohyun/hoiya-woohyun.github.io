@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""src/이력서-스타트업.html → 원티드·사람인·리멤버 칸별 붙여넣기 평문.
+"""private/src/이력서-스타트업.html → 원티드·사람인·리멤버 칸별 붙여넣기 평문.
 
 채용 사이트 칸은 서식을 렌더링하지 않는다. 굵게·링크를 걷어내고 플랫폼별 칸 이름으로 잘라 둔다.
 1년 미만 재직 회사는 「퇴사 사유」 줄을 회사 설명 첫 줄에 넣는다(편집원칙 §5.3) —
 플랫폼에 사유 전용 칸이 있으면 그 칸에, 없으면 설명 첫 줄 그대로 붙여넣는다.
 
-사용: python3 startup_paste.py <src/이력서-스타트업.html> <출력 txt>
+사용: python3 startup_paste.py <private/src/이력서-스타트업.html> <출력 txt>
 """
 import io, re, sys
 from paste import items_of, ul_lines, txt
@@ -99,11 +99,11 @@ def build(src):
     skills = [x.strip() for x in first(r'<p class="stack">(.*?)</p>', section(s, '기술')).split('·')]
 
     o += ['=' * W, '채용 플랫폼 칸별 붙여넣기 — 배우현 (스타트업 지원용)',
-          '자동 생성 · 원본 src/이력서-스타트업.html', '=' * W, '',
+          '자동 생성 · 원본 private/src/이력서-스타트업.html', '=' * W, '',
           '· 「── 칸 이름 ──」 아래 내용을 같은 이름 칸에 붙여넣으세요. 구분선은 붙여넣지 마세요.',
           '· 칸 글자 수 제한은 플랫폼마다 바뀝니다. 넘치면 하위 항목(›)부터 줄이세요.',
           '· 1년 미만 재직 회사는 「퇴사 사유」 줄을 함께 넣습니다. 사유 전용 칸이 있으면 그 칸으로 옮기세요.',
-          '· 이 파일은 make startup 이 다시 만듭니다. 고칠 곳은 src/이력서-스타트업.html 입니다.']
+          '· 이 파일은 make startup 이 다시 만듭니다. 고칠 곳은 private/src/이력서-스타트업.html 입니다.']
 
     intro = [tag, ''] + ['- ' + t for t in summary]
 

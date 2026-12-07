@@ -70,7 +70,7 @@ pdf: build			## index/resume/career.html → portfolio/resume/career.pdf (머리
 
 # 스타트업 지원용 2쪽 이력서(편집원칙 §5) — 사이트에 싣지 않으므로 산출물은 전부 private/ 에 둔다.
 # build.py 의 PRIVATE_PAGES 가 private/site/resume-startup.html(사이트본)과 full-raw 전체본을 만든다.
-startup: build			## src/이력서-스타트업.html → private/첨부 PDF 2종 + 칸별 붙여넣기 평문
+startup: build			## private/src/이력서-스타트업.html → private/첨부 PDF 2종 + 칸별 붙여넣기 평문
 	@mkdir -p "$(ATTACH)"
 	@python3 "$(TOOL)/pdf_src.py" "$(PRIV)/site/resume-startup.html" "$(PRIV)/pdf-src/resume-startup.html" || exit 1
 	@"$(CHROME)" --headless --disable-gpu --no-pdf-header-footer --virtual-time-budget=10000 \
@@ -78,8 +78,8 @@ startup: build			## src/이력서-스타트업.html → private/첨부 PDF 2종 
 	@python3 "$(TOOL)/pdf_src.py" "$(PRIV)/pdf-src/full-raw/resume-startup.html" "$(PRIV)/pdf-src/full/resume-startup.html" || exit 1
 	@"$(CHROME)" --headless --disable-gpu --no-pdf-header-footer --virtual-time-budget=10000 \
 	  --print-to-pdf="$(ATTACH)/배우현_이력서_스타트업.pdf" "file://$(PRIV)/pdf-src/full/resume-startup.html" 2>/dev/null || exit 1
-	@python3 "$(TOOL)/startup_paste.py" "$(SRC)/이력서-스타트업.html" "$(MD)/스타트업-플랫폼-붙여넣기.txt"
-	@python3 "$(TOOL)/h2md.py" "$(SRC)/이력서-스타트업.html" "$(MD)/이력서-스타트업.md"
+	@python3 "$(TOOL)/startup_paste.py" "$(PRIV)/src/이력서-스타트업.html" "$(MD)/스타트업-플랫폼-붙여넣기.txt"
+	@python3 "$(TOOL)/h2md.py" "$(PRIV)/src/이력서-스타트업.html" "$(MD)/이력서-스타트업.md"
 	@echo "startup → private/첨부/배우현_이력서_스타트업*.pdf · 현재본-md/스타트업-플랫폼-붙여넣기.txt"
 
 check:				## 수치 중복·정직성 표지 검사
