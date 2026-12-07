@@ -19,7 +19,7 @@ VARIANTS = {
     '단지 관리자 운영툴': ('관리사무소 운영툴', '제품명 통일 — 사내 운영 콘솔과 구분(2026-11-17 사용자 결정)'),
     '(주)':             ('주식회사 …', '회사명은 전부 주식회사 접두 형식'),
     'HT Beyond':       ('주식회사 에이치티비욘드', '영문 표기 금지'),
-    '년차':            ('7년 9개월', '경력은 한 축으로'),
+    '년차':            ('7년 10개월', '경력은 한 축으로'),
     '나머지 43건':      ('40건 … (나머지 3건은 봇 생성분)', '원장 §⑤: 팀원 40 · 봇 3'),
     'pre_build':       ('PR 사전 빌드 워크플로', '사내 워크플로 이름 노출'),
     '리드타임':         ('버그 처리 시간', '면접관·기획자가 쓰지 않는 통계 용어'),
@@ -61,4 +61,19 @@ for name in ('index.html', 'resume.html', 'career.html'):
     if not dup and not miss and not var:
         scope = '수치 중복 없음 · ' if name == 'resume.html' else ''
         print('✅ %-15s %s표지 %d건 유지' % (name, scope, len(MARKERS.get(name, []))))
+# 스타트업본(편집원칙 §5) — 사이트에 싣지 않아 private/site/ 에 빌드된다. 요약과 경력 본문에
+# 같은 지표를 두 번 쓰지 않는다(§5.2): 화살표 지표·DAU·브랜드 수·팀 규모가 문서 안에서 한 번만 나와야 한다.
+startup = site / 'private' / 'site' / 'resume-startup.html'
+if startup.exists():
+    t = plain(startup)
+    keys = set(re.findall(r'[\d.,]+\s*[가-힣%]*\s*→\s*(?:약\s*)?[\d.,]+\s*[가-힣%]*', t))
+    keys |= {'DAU 약 5만', '브랜드 7종', '2명 → 5명'}
+    dup = sorted(k for k in keys if t.count(k) > 1)
+    var = [v for v in VARIANTS if v in t]
+    if dup or var:
+        if dup: print('⚠️  %-15s 수치 중복 %s' % ('스타트업본', dup))
+        for v in var: print('❌ %-15s 표기 불일치 %r → %r' % ('스타트업본', v, VARIANTS[v][0]))
+        bad += 1
+    else:
+        print('✅ %-15s 수치 중복 없음 · 표기 통일' % '스타트업본')
 sys.exit(1 if bad else 0)

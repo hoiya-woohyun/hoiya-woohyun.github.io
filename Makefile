@@ -19,11 +19,12 @@ SRC  := $(SITE)/src
 TOOL := $(SITE)/tools
 MD   := $(PRIV)/현재본-md
 DOCS := 이력서 경력기술서 포트폴리오
-CHROME := /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+# Mac 기본값. 다른 환경에서는 make CHROME=/path/to/chrome 로 덮어쓴다.
+CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 
-.PHONY: all build md saramin paste pdf check clean help
+.PHONY: all build md saramin paste pdf startup check clean help
 
-all: build pdf md saramin paste	## 빌드 + PDF + md + 붙여넣기 텍스트 (기본)
+all: build pdf md saramin paste startup	## 빌드 + PDF + md + 붙여넣기 텍스트 + 스타트업본 (기본)
 	@echo "\n✅ 완료. 원본은 $(SRC)/*.html — 산출물을 고치지 마세요."
 
 build:				## src/*.html → index(포트폴리오)/resume/career.html
@@ -66,6 +67,20 @@ pdf: build			## index/resume/career.html → portfolio/resume/career.pdf (머리
 	    --print-to-pdf="$(ATTACH)/$$o" "file://$(PRIV)/pdf-src/full/$$h" 2>/dev/null || exit 1; done
 	@pdfunite "$(ATTACH)/배우현_이력서.pdf" "$(ATTACH)/배우현_경력기술서.pdf" "$(ATTACH)/배우현_이력서+경력기술서.pdf" || exit 1
 	@echo "pdf     → private/첨부/ (휴대폰·주소 포함 첨부용 — 사이트본에는 없음)"
+
+# 스타트업 지원용 2쪽 이력서(편집원칙 §5) — 사이트에 싣지 않으므로 산출물은 전부 private/ 에 둔다.
+# build.py 의 PRIVATE_PAGES 가 private/site/resume-startup.html(사이트본)과 full-raw 전체본을 만든다.
+startup: build			## src/이력서-스타트업.html → private/첨부 PDF 2종 + 칸별 붙여넣기 평문
+	@mkdir -p "$(ATTACH)"
+	@python3 "$(TOOL)/pdf_src.py" "$(PRIV)/site/resume-startup.html" "$(PRIV)/pdf-src/resume-startup.html" || exit 1
+	@"$(CHROME)" --headless --disable-gpu --no-pdf-header-footer --virtual-time-budget=10000 \
+	  --print-to-pdf="$(ATTACH)/배우현_이력서_스타트업_연락처제외.pdf" "file://$(PRIV)/pdf-src/resume-startup.html" 2>/dev/null || exit 1
+	@python3 "$(TOOL)/pdf_src.py" "$(PRIV)/pdf-src/full-raw/resume-startup.html" "$(PRIV)/pdf-src/full/resume-startup.html" || exit 1
+	@"$(CHROME)" --headless --disable-gpu --no-pdf-header-footer --virtual-time-budget=10000 \
+	  --print-to-pdf="$(ATTACH)/배우현_이력서_스타트업.pdf" "file://$(PRIV)/pdf-src/full/resume-startup.html" 2>/dev/null || exit 1
+	@python3 "$(TOOL)/startup_paste.py" "$(SRC)/이력서-스타트업.html" "$(MD)/스타트업-플랫폼-붙여넣기.txt"
+	@python3 "$(TOOL)/h2md.py" "$(SRC)/이력서-스타트업.html" "$(MD)/이력서-스타트업.md"
+	@echo "startup → private/첨부/배우현_이력서_스타트업*.pdf · 현재본-md/스타트업-플랫폼-붙여넣기.txt"
 
 check:				## 수치 중복·정직성 표지 검사
 	@python3 "$(TOOL)/check.py" "$(SITE)"

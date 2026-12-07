@@ -180,6 +180,16 @@ PAGES = [  # (원본, 산출 HTML, 설명, 산출 PDF — Makefile 의 PDFS 와 
      "career.pdf", "배우현_경력기술서.pdf"),
 ]
 
+# 사이트에 싣지 않는 문서 — 산출 HTML 을 저장소 루트가 아니라 private/ 에만 쓴다(Pages 미게시).
+# 스타트업 지원용 2쪽 이력서는 게시 여부를 정하기 전까지 여기 둔다(편집원칙 §5).
+# 게시하기로 하면 이 줄을 PAGES 로 옮기고 Makefile PDFS 에 더한다.
+PRIVATE_PAGES = [
+    ("이력서-스타트업.html", "resume-startup.html",
+     "배우현 · 프론트엔드 개발자 이력서(스타트업) — 처음부터 만들어 출시하고, 팀이 더 빨리 출시하도록 기반까지 까는 프론트엔드 개발자.",
+     "resume-startup.pdf", "배우현_이력서.pdf"),
+]
+PRIVATE_SITE = DST / "private" / "site"
+
 # 휴대폰·주소는 공개 저장소에 두지 않는다 — src 에는 빈 자리 <span data-private="휴대폰"></span> 만 있고,
 # 값은 gitignore 된 private/연락처.json 에 있다. 사이트본은 자리를 지우고, 전체본(첨부 PDF 원본)은 값을 채운다.
 PRIVATE_SPAN = re.compile(r'\n\s*<span data-private="[^"]+"></span>')
@@ -196,7 +206,8 @@ def fill_private(doc):
                   doc)
 
 
-for src, out, desc, pdf, pdf_name in PAGES:
+for src, out, desc, pdf, pdf_name in PAGES + PRIVATE_PAGES:
+    is_private = (src, out, desc, pdf, pdf_name) in PRIVATE_PAGES
     raw = io.open(SRC / src, encoding="utf-8").read()
     cut = raw.index("</style>") + len("</style>")          # 첫 <style> 블록까지가 head 재료
     head, body = raw[:cut], raw[cut:]
@@ -240,10 +251,13 @@ for src, out, desc, pdf, pdf_name in PAGES:
 """
     # 휴대폰·주소처럼 data-private 로 표시한 칸은 공개 사이트(GitHub Pages)에 싣지 않는다.
     # 지원처 첨부 PDF 는 칸을 그대로 둔 전체본(private/, gitignore)에서 따로 굽는다 — Makefile pdf.
-    io.open(DST / out, "w", encoding="utf-8").write(PRIVATE_SPAN.sub("", doc))
+    site_dir = PRIVATE_SITE if is_private else DST
+    site_dir.mkdir(parents=True, exist_ok=True)
+    io.open(site_dir / out, "w", encoding="utf-8").write(PRIVATE_SPAN.sub("", doc))
     FULL.mkdir(parents=True, exist_ok=True)
     io.open(FULL / out, "w", encoding="utf-8").write(fill_private(doc))
-    print(f"{out:14} {(DST / out).stat().st_size:>7,} bytes   {title}")
+    where = "private/site/" if is_private else ""
+    print(f"{where + out:14} {(site_dir / out).stat().st_size:>7,} bytes   {title}")
 
 # 옛 주소 — 포트폴리오가 index 로 옮겨가기 전에 공유된 링크가 살아 있도록 리다이렉트만 남긴다
 io.open(DST / "portfolio.html", "w", encoding="utf-8").write("""<!doctype html>

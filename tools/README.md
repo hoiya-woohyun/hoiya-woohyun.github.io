@@ -8,6 +8,7 @@
 | `saramin.py` | 이력서 → 채용 폼 붙여넣기용 평문 | `../private/현재본-md/사람인-붙여넣기.txt` |
 | `paste.py` | 이력서 + 경력기술서 → 채용 플랫폼용 자기소개·회사·프로젝트별 설명(번호 체계 평문) | `../private/현재본-md/플랫폼-붙여넣기.txt` |
 | `pdf_src.py` | 사이트 HTML → PDF 인쇄용 사본(문서 간 상대 링크를 사이트 절대 URL 로) | `../private/pdf-src/*.html` (`make pdf` 가 이것을 인쇄) |
+| `startup_paste.py` | 스타트업본 → 원티드·사람인·리멤버 칸별 붙여넣기 평문(1년 미만 재직은 퇴사 사유 줄 포함) | `../private/현재본-md/스타트업-플랫폼-붙여넣기.txt` (`make startup`) |
 | `check.py` | 회귀 검사 | 수치 중복(이력서 한정) · 정직성 표지 잔존 |
 
 `check.py` 의 **수치 중복 규칙은 이력서(resume.html)에만** 적용한다.
