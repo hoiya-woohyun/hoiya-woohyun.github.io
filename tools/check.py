@@ -44,6 +44,16 @@ MARKERS = {
 }
 
 bad = 0
+# private/ 는 사내 지표와 남의 이력서 원문(말투비교/raw · corpus)이 있는 곳이라 git 에 올라가면 안 된다.
+# .gitignore 를 실수로 고치거나 `git add -f` 한 경우를 잡는다. git 저장소가 아니면 조용히 건너뛴다.
+import subprocess
+try:
+    tracked = subprocess.run(['git', '-C', str(site), 'ls-files', '--', 'private'],
+                             capture_output=True, text=True, check=True).stdout.split()
+except (OSError, subprocess.CalledProcessError):
+    tracked = []
+if tracked:
+    print('❌ private/ 가 git 에 추적됨 %d건 %s — git rm --cached 로 빼야 한다' % (len(tracked), tracked[:3])); bad += 1
 for name in ('index.html', 'resume.html', 'career.html'):
     t = plain(site / name)
     # 중복 금지는 이력서 resume.html(한 장 안)에만 적용. 나머지 둘은 서술 + 지표 표 반복이 설계다.
